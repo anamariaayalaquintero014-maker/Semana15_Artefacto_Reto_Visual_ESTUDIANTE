@@ -16,9 +16,9 @@ GRAPH_FILE = OUTPUT_DIR / "grafico_resultados.png"
 def main():
     df = pd.read_csv(DATA_FILE)
 
-    # ERROR INTENCIONAL 1:
-    # La columna 'cantidades' no existe. Debe revisar el nombre real de la columna numerica.
-    resumen = df.groupby("producto")["cantidades"].sum().sort_values(ascending=False)
+    # ERROR INTENCIONAL 1 corregido:
+    # La columna 'cantidades' no existe. Usamos la columna real 'cantidad'.
+    resumen = df.groupby("producto")["cantidad"].sum().sort_values(ascending=False)
 
     OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -29,9 +29,9 @@ def main():
     plt.ylabel("Cantidad total")
     plt.tight_layout()
 
-    # ERROR INTENCIONAL 2:
-    # La variable GRAPH_PATH no existe. Revise el nombre correcto definido arriba.
-    plt.savefig(GRAPH_PATH)
+    # ERROR INTENCIONAL 2 corregido:
+    # Se usaba GRAPH_PATH en lugar de GRAPH_FILE.
+    plt.savefig(GRAPH_FILE)
     print("Grafico generado en:", GRAPH_FILE)
 
 
